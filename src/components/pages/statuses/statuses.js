@@ -27,6 +27,7 @@ export default class StatusesPage extends Component {
         stateNormalButton: false,
         stateNoVoltButton: false,
         stateCrashedButton: false,
+        stateLimitButton: false,
         waterLevelUp: false,
         waterLevelDown: false,
         avtomatNumber: '',
@@ -197,7 +198,7 @@ export default class StatusesPage extends Component {
     render() {
         let { items } = this.state;
         const { loading } = this.state;
-        const { stateUndefinedButton, stateNormalButton, stateNoVoltButton, stateCrashedButton } = this.state;
+        const { stateUndefinedButton, stateNormalButton, stateNoVoltButton, stateCrashedButton, stateLimitButton } = this.state;
         const { noErrorButton, errorButton, lowWaterButton, noLowWaterButton } = this.state;
         const { noConnectionButton, connectionButton } = this.state;
         const { withCarCheckBox } = this.state;
@@ -211,7 +212,7 @@ export default class StatusesPage extends Component {
         const routeNames = items ? [...new Set(items.map((item) => item.routeName))].sort() : [];
         const cities = items ? [...new Set(items.map((item) => item.city))].sort() : [];
 
-        if (stateUndefinedButton || stateNormalButton || stateNoVoltButton || stateCrashedButton) {
+        if (stateUndefinedButton || stateNormalButton || stateNoVoltButton || stateCrashedButton || stateLimitButton) {
             let stateUndefindedItems = []
             if (stateUndefinedButton) {
                 stateUndefindedItems = items.filter((i) => i.avtomatState === 0)
@@ -228,7 +229,11 @@ export default class StatusesPage extends Component {
             if (stateCrashedButton) {
                 stateCrashedItems = items.filter((i) => i.avtomatState === 3)
             }
-            items = [...stateUndefindedItems, ...stateNormalItems, ...stateNoVoltItems, ...stateCrashedItems]
+            let stateLimitItems = []
+            if (stateLimitButton) {
+                stateLimitItems = items.filter((i) => i.avtomatState === 4)
+            }
+            items = [...stateUndefindedItems, ...stateNormalItems, ...stateNoVoltItems, ...stateCrashedItems, ...stateLimitItems]
         }
 
         if (sortByAddress) {

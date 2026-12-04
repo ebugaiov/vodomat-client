@@ -15,6 +15,7 @@ export default class StatusFilters extends Component {
         stateNormalButton: false,
         stateNoVoltButton: false,
         stateCrashedButton: false,
+        stateLimitButton: false,
         waterLevelUp: false,
         waterLevelDown: false,
         avtomatNumber: '',
@@ -74,7 +75,7 @@ export default class StatusFilters extends Component {
         const { sortByWater, sortByDatetime, sortByBills, sortByCoins } = this.state;
         const { sortByBillNotWork, sortByCoinNotWork, sortByRegisterNotWork } = this.state;
         const { sortByBillNotWorkMoney, sortByCoinNotWorkMoney } = this.state;
-        const { stateUndefinedButton, stateNormalButton, stateNoVoltButton, stateCrashedButton } = this.state;
+        const { stateUndefinedButton, stateNormalButton, stateNoVoltButton, stateCrashedButton, stateLimitButton } = this.state;
         const { noErrorButton, errorButton, lowWaterButton, noLowWaterButton } = this.state;
         const { noConnectionButton, connectionButton } = this.state;
         const { withCarCheckBox } = this.state;
@@ -191,6 +192,13 @@ export default class StatusFilters extends Component {
                         data-toggle="tooltip" title="No Volt State"
                     >
                         <i className="fas fa-bolt text-warning"></i>
+                    </button>
+                    <button type="button"
+                        className={setButtonClassName(stateLimitButton)}
+                        onClick={() => this.onButtonClick('stateLimitButton')}
+                        data-toggle="tooltip" title="Limit State"
+                    >
+                        <i className="fas fa-hand-paper text-info"></i>
                     </button>
                     <button type="button"
                         className={setButtonClassName(stateCrashedButton)}

@@ -50,6 +50,9 @@ const RenderStatusItem = (status, index) => {
         case 3:
             avtomatStateEl = <i className='fas fa-trash text-danger'></i>;
             break;
+        case 4:
+            avtomatStateEl = <i className='fas fa-hand-paper text-info'></i>;
+            break;
         default:
             break;
     }

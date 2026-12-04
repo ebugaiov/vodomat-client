@@ -32,7 +32,7 @@ export default class StatusesPage extends Component {
         avtomatNumber: '',
         street: '',
         city: '',
-        carNumber: '',
+        routeName: '',
         withCarCheckBox: true,
         waterLevel: '',
         sortByAddress: true,
@@ -201,14 +201,14 @@ export default class StatusesPage extends Component {
         const { noErrorButton, errorButton, lowWaterButton, noLowWaterButton } = this.state;
         const { noConnectionButton, connectionButton } = this.state;
         const { withCarCheckBox } = this.state;
-        const { avtomatNumber, street, city, carNumber } = this.state;
+        const { avtomatNumber, street, city, routeName } = this.state;
         const { waterLevel, waterLevelUp, waterLevelDown } = this.state;
         const { sortByAddress, sortByRoute } = this.state;
         const { sortByWater, sortByDatetime, sortByBills, sortByCoins } = this.state;
         const { sortByBillNotWork, sortByCoinNotWork, sortByRegisterNotWork } = this.state;
         const { sortByBillNotWorkMoney, sortByCoinNotWorkMoney } = this.state;
 
-        const carNumbers = items ? [...new Set(items.map((item) => item.carNumber))].sort() : [];
+        const routeNames = items ? [...new Set(items.map((item) => item.routeName))].sort() : [];
         const cities = items ? [...new Set(items.map((item) => item.city))].sort() : [];
 
         if (stateUndefinedButton || stateNormalButton || stateNoVoltButton || stateCrashedButton) {
@@ -324,7 +324,7 @@ export default class StatusesPage extends Component {
                 this.inputFieldItems(
                     this.inputFieldItems(
                         this.inputFieldItems(
-                            items, 'carNumber', carNumber
+                            items, 'routeName', routeName
                         ),
                         'city', city
                     ),
@@ -369,7 +369,7 @@ export default class StatusesPage extends Component {
                 <StatusFilters
                     onFieldChange={this.onFieldChange}
                     onButtonClick={this.onButtonClick}
-                    carNumbers={carNumbers}
+                    routeNames={routeNames}
                     cities={cities}
                 />
 

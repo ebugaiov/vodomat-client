@@ -20,7 +20,7 @@ export default class StatusFilters extends Component {
         avtomatNumber: '',
         street: '',
         city: '',
-        carNumber: '',
+        routeName: '',
         withCarCheckBox: true,
         waterLevel: '',
         sortByAddress: true,
@@ -69,7 +69,7 @@ export default class StatusFilters extends Component {
 
     render() {
 
-        const { avtomatNumber, street, city, carNumber } = this.state;
+        const { avtomatNumber, street, city, routeName } = this.state;
         const { sortByAddress, sortByRoute } = this.state;
         const { sortByWater, sortByDatetime, sortByBills, sortByCoins } = this.state;
         const { sortByBillNotWork, sortByCoinNotWork, sortByRegisterNotWork } = this.state;
@@ -79,7 +79,7 @@ export default class StatusFilters extends Component {
         const { noConnectionButton, connectionButton } = this.state;
         const { withCarCheckBox } = this.state;
         const { waterLevel, waterLevelDown, waterLevelUp } = this.state;
-        const { carNumbers, cities } = this.props;
+        const { routeNames, cities } = this.props;
 
         const setButtonClassName = (buttonState) => {
             const buttonClassName = "btn btn-outline-secondary"
@@ -268,15 +268,15 @@ export default class StatusFilters extends Component {
                         </button>
                     </div>
                 </div>
-                {/* Select Avtomats by Car Number */}
+                {/* Select Avtomats by Route Name */}
                 <div className='col input-group'>
                     <select className="custom-select"
-                            value={carNumber}
-                            onChange={(event) => this.onFieldChange(event, 'carNumber')}
+                            value={routeName}
+                            onChange={(event) => this.onFieldChange(event, 'routeName')}
                     >
-                        <option value="">All Cars</option>
-                        { carNumbers.map((carNumber) => {
-                            return <option key={carNumber} value={carNumber}>{carNumber}</option>
+                        <option value="">All Routes</option>
+                        { routeNames.map((routeName) => {
+                            return <option key={routeName} value={routeName}>{routeName}</option>
                         }) }
                     </select>
                     <div className="input-group-append">
